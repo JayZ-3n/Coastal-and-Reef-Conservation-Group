@@ -64,59 +64,69 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Account - Coastal &amp; Reef Conservation Group</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
-    <h1>Create an Account</h1>
+  <section class="auth-hero">
+    <h1>Member &amp; Volunteer Sign Up</h1>
+    <p>Create an account to join Coastal &amp; Reef Conservation Group programs, events, and forms.</p>
+  </section>
 
-    <?php if ($error !== ''): ?>
-      <p style="color: #b00020;"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></p>
-    <?php endif; ?>
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <h2>Create an Account</h2>
 
-    <?php if ($success !== ''): ?>
-      <p style="color: #1b5e20;">
-        <?php echo htmlspecialchars($success, ENT_QUOTES, 'UTF-8'); ?>
-        <a href="login.php">Go to Login</a>
+      <?php if ($error !== ''): ?>
+        <div class="alert-error"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
+      <?php endif; ?>
+
+      <?php if ($success !== ''): ?>
+        <div class="alert-success">
+          <?php echo htmlspecialchars($success, ENT_QUOTES, 'UTF-8'); ?>
+          <a href="login.php">Go to Login</a>
+        </div>
+      <?php endif; ?>
+
+      <form method="POST" action="register.php">
+        <div class="form-group">
+          <label for="full_name">Full Name *</label>
+          <input
+            type="text"
+            id="full_name"
+            name="full_name"
+            value="<?php echo htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8'); ?>"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password (min 8 characters) *</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password">Confirm Password *</label>
+          <input type="password" id="confirm_password" name="confirm_password" required>
+        </div>
+
+        <button type="submit" class="btn-primary">Register</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="login.php">Log in here</a>.
       </p>
-    <?php endif; ?>
-
-    <form method="POST" action="register.php">
-      <div>
-        <label for="full_name">Full Name</label><br>
-        <input
-          type="text"
-          id="full_name"
-          name="full_name"
-          value="<?php echo htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8'); ?>"
-          required
-        >
-      </div>
-      <br>
-      <div>
-        <label for="email">Email Address</label><br>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>"
-          required
-        >
-      </div>
-      <br>
-      <div>
-        <label for="password">Password (min 8 characters)</label><br>
-        <input type="password" id="password" name="password" required>
-      </div>
-      <br>
-      <div>
-        <label for="confirm_password">Confirm Password</label><br>
-        <input type="password" id="confirm_password" name="confirm_password" required>
-      </div>
-      <br>
-      <button type="submit">Register</button>
-    </form>
-
-    <p>Already have an account? <a href="login.php">Log in here</a>.</p>
+    </div>
   </main>
 </body>
 </html>

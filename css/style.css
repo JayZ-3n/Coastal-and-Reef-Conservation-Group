@@ -515,3 +515,19 @@ textarea:focus-visible {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
+
+.auth-footer {
+  margin-top: 18px;
+  font-size: 0.92rem;
+  color: #4b5563;
+}
+
+.auth-footer a {
+  color: #1677e6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
