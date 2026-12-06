@@ -1,5 +1,10 @@
 <?php
+require_once 'includes/auth.php';
+requireLogin();
+?>
+<?php
 $pageTitle = 'About | Coastal & Reef Conservation Group';
+
 include 'includes/header.php';
 ?>
 

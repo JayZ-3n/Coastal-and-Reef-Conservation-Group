@@ -1,4 +1,9 @@
 <?php
+require_once 'includes/auth.php';
+requireLogin();
+?>
+
+<?php
 $pageTitle = 'Programs & Activities | Coastal & Reef Conservation Group';
 include 'includes/header.php';
 

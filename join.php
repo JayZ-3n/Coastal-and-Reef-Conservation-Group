@@ -1,11 +1,15 @@
 <?php
-$pageTitle = 'Join & Contact | Coastal & Reef Conservation Group';
+require_once 'includes/auth.php';
+requireLogin();
+require_once 'includes/db.php';
 
+$pageTitle = 'Join & Contact | Coastal & Reef Conservation Group';
 $successMessage = '';
 $errorMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $formType = $_POST['form_type'] ?? '';
+    $db = getDbConnection();
 
     if ($formType === 'volunteer') {
         $name = trim($_POST['volunteer_name'] ?? '');
@@ -15,7 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $program === '') {
             $errorMessage = 'Please provide your name, a valid email address, and a program choice.';
         } else {
-            $successMessage = 'Thank you, ' . htmlspecialchars($name) . '! Your volunteer sign-up for "' . htmlspecialchars($program) . '" has been received.';
+            $stmt = $db->prepare('INSERT INTO volunteers (full_name, email, program_interest) VALUES (?, ?, ?)');
+            $stmt->bind_param('sss', $name, $email, $program);
+            if ($stmt->execute()) {
+                $successMessage = 'Thank you, ' . htmlspecialchars($name) . '! Your volunteer sign-up for "' . htmlspecialchars($program) . '" has been saved.';
+            } else {
+                $errorMessage = 'Could not save your volunteer sign-up. Please try again.';
+            }
+            $stmt->close();
         }
     } elseif ($formType === 'contact') {
         $senderName = trim($_POST['contact_name'] ?? '');
@@ -25,9 +36,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($senderName === '' || !filter_var($senderEmail, FILTER_VALIDATE_EMAIL) || $message === '') {
             $errorMessage = 'Please complete your name, valid email address, and message.';
         } else {
-            $successMessage = 'Thanks for reaching out, ' . htmlspecialchars($senderName) . '! Your message has been processed.';
+            $stmt = $db->prepare('INSERT INTO messages (sender_name, sender_email, message_text) VALUES (?, ?, ?)');
+            $stmt->bind_param('sss', $senderName, $senderEmail, $message);
+            if ($stmt->execute()) {
+                $successMessage = 'Thanks for reaching out, ' . htmlspecialchars($senderName) . '! Your message has been stored.';
+            } else {
+                $errorMessage = 'Could not send your message. Please try again.';
+            }
+            $stmt->close();
         }
     }
+
+    $db->close();
 }
 
 include 'includes/header.php';
