@@ -12,7 +12,7 @@ include 'includes/header.php';
                 Join local shoreline cleanups, coral reef protection drives, and coastal workshops
                 that keep our beaches and marine habitats thriving.
             </p>
-            <p class="hero-highlight">Next Community Drive: Saturday, December 12</p>
+            <p class="hero-highlight">Next Community Drive: Saturday, December 19</p>
             <a href="join.php" class="btn-pill">Get Involved</a>
         </div>
     </section>
