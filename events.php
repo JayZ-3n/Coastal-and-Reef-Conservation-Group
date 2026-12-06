@@ -7,7 +7,7 @@ $events = [
         'title' => 'South Bay Shoreline Cleanup',
         'category' => 'cleanup',
         'label' => 'Cleanup',
-        'date' => 'Dec 12, 2026',
+        'date' => 'Dec 26, 2026',
         'image' => 'images/Bay-cleanup.webp',
         'desc' => 'Morning coastal waste removal and recycling sorting along the southern bay.'
     ],
@@ -23,7 +23,7 @@ $events = [
         'title' => 'Past Outing: Harbor Dune Restoration',
         'category' => 'gallery',
         'label' => 'Gallery',
-        'date' => 'Oct 24, 2026',
+        'date' => 'Jan 9, 2027',
         'image' => 'images/dune-planting.jpg',
         'desc' => 'Highlight from a recent community outing clearing coastal litter and planting native dune grass.'
     ]
