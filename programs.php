@@ -7,21 +7,21 @@ $programs = [
         'tag' => 'Weekly / Monthly',
         'title' => 'Shoreline Cleanup Crew',
         'schedule' => 'Saturdays · 7:30 AM – 10:00 AM',
-        'image' => 'images/program-cleanup.jpg',
+        'image' => 'images/beach-cleanup.jpeg',
         'desc' => 'Hands-on beach and coastal trail cleanups with gloves, reusable collection bags, and waste tallying.'
     ],
     [
         'tag' => 'Outreach',
         'title' => 'Reef-Safe Coastal Initiative',
         'schedule' => 'Bi-weekly Community Booths',
-        'image' => 'images/program-reef.jpg',
+        'image' => 'images/reef-exploration.jpg',
         'desc' => 'Helping residents and visitors reduce single-use plastics and choose reef-friendly daily habits.'
     ],
     [
         'tag' => 'Workshops',
         'title' => 'Mangrove & Watershed Watch',
         'schedule' => 'First Sunday of Each Month · 9:00 AM',
-        'image' => 'images/program-watershed.jpg',
+        'image' => 'images/mangrove-exploration.jpg',
         'desc' => 'Guided learning walks exploring how mangroves and coastal streams filter water and shelter wildlife.'
     ]
 ];

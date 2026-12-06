@@ -36,7 +36,7 @@ include 'includes/header.php';
                 </article>
 
                 <article class="card">
-                    <img src="images/program-reef.jpg" alt="Coral reef conservation placeholder" class="card-img">
+                    <img src="images/program-reef.jpeg" alt="Coral reef conservation" class="card-img">
                     <div class="card-body">
                         <span class="badge">Reef Care</span>
                         <h3>Reef &amp; Runoff Awareness</h3>
