@@ -21,10 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Password must be at least 8 characters long.';
     } elseif ($password !== $confirmPassword) {
         $error = 'Passwords do not match.';
-    } elseif (!isset($conn) || !$conn) {
-        $error = 'Database connection is not available.';
     } else {
-        $checkStmt = $conn->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
+        $mysqli = getDbConnection();
+
+        // Check if email already exists
+        $checkStmt = $mysqli->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
         if (!$checkStmt) {
             $error = 'Database error preparing lookup.';
         } else {
@@ -37,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-                $insertStmt = $conn->prepare(
+                $insertStmt = $mysqli->prepare(
                     'INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)'
                 );
                 if (!$insertStmt) {
