@@ -68,6 +68,9 @@ include 'includes/header.php';
 
                     <button type="submit" class="btn-pill">Log In</button>
                 </form>
+                <p style="text-align: center; margin-top: 14px;">
+                    Need an account? <a href="register.php">Create an account</a>
+               </p>
             </div>
         </div>
     </section>
