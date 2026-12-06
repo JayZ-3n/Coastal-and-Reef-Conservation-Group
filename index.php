@@ -13,7 +13,7 @@ include 'includes/header.php';
                 that keep our beaches and marine habitats thriving.
             </p>
             <p class="hero-highlight">Next Community Drive: Saturday, December 19</p>
-            <a href="join.php" class="btn-pill">Get Involved</a>
+            <a href="join.php" class="btn-pill" data-tooltip="Sign up to volunteer or send a message">Get Involved</a>
         </div>
     </section>
 

@@ -26,7 +26,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 </span>
             </a>
 
-            <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <button type="button" class="nav-toggle" title= "Open or close navigation menu" aria-label="Toggle navigation" aria-expanded="false">
                 &#9776;
             </button>
 

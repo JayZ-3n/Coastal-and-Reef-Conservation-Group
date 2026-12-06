@@ -39,10 +39,10 @@ $events = [
     <section class="section-block">
         <div class="container">
             <div class="filter-bar" role="group" aria-label="Filter events by category">
-                <button type="button" class="filter-btn active" data-category="all">All</button>
-                <button type="button" class="filter-btn" data-category="cleanup">Cleanups</button>
-                <button type="button" class="filter-btn" data-category="workshop">Workshops</button>
-                <button type="button" class="filter-btn" data-category="gallery">Gallery</button>
+                <button type="button" class="filter-btn active" data-category="all" title="Show all events and gallery items">All</button>
+                <button type="button" class="filter-btn" data-category="cleanup" title="Show beach and shoreline cleanups">Cleanups</button>
+                <button type="button" class="filter-btn" data-category="workshop" title="Show educational workshops and talks">Workshops</button>
+                <button type="button" class="filter-btn" data-category="gallery" title="Show photos from past outings">Gallery</button>
             </div>
 
             <div class="grid-3">
