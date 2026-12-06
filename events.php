@@ -1,4 +1,9 @@
 <?php
+require_once 'includes/auth.php';
+requireLogin();
+?>
+
+<?php
 $pageTitle = 'Events & Gallery | Coastal & Reef Conservation Group';
 include 'includes/header.php';
 
