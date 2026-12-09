@@ -1,7 +1,7 @@
 <?php
 require_once 'includes/auth.php';
-requireLogin();
-require_once 'includes/db.php';
+requireLogin(); //A reusable security check. It looks inside $_SESSION['user_id'] to see if a user ID is stored. If it's empty 'login.php' immediately kicks the visitor back to the login screen and stops the rest of the page from loading
+require_once 'includes/db.php'; //Loads the database connection file
 
 $pageTitle = 'Join & Contact | Coastal & Reef Conservation Group';
 $successMessage = '';
@@ -9,7 +9,7 @@ $errorMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $formType = $_POST['form_type'] ?? '';
-    $db = getDbConnection();
+    $db = getDbConnection(); //Connects to MySQL when someone submits the volunteer or contact form
 
     if ($formType === 'volunteer') {
         $name = trim($_POST['volunteer_name'] ?? '');
@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $program === '') {
             $errorMessage = 'Please provide your name, a valid email address, and a program choice.';
         } else {
+            //Saves a volunteer sign-up into the volunteers table
             $stmt = $db->prepare('INSERT INTO volunteers (full_name, email, program_interest) VALUES (?, ?, ?)');
             $stmt->bind_param('sss', $name, $email, $program);
             if ($stmt->execute()) {
@@ -36,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($senderName === '' || !filter_var($senderEmail, FILTER_VALIDATE_EMAIL) || $message === '') {
             $errorMessage = 'Please complete your name, valid email address, and message.';
         } else {
+            //Saves a contact message into the messages table
             $stmt = $db->prepare('INSERT INTO messages (sender_name, sender_email, message_text) VALUES (?, ?, ?)');
             $stmt->bind_param('sss', $senderName, $senderEmail, $message);
             if ($stmt->execute()) {

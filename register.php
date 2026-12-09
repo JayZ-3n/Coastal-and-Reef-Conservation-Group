@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/db.php'; //Loads the database connection file
 
 $error = '';
 $success = '';
@@ -22,9 +22,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($password !== $confirmPassword) {
         $error = 'Passwords do not match.';
     } else {
-        $mysqli = getDbConnection();
+        $mysqli = getDbConnection(); //Connects to MySQL when a new user submits the sign-up form
 
-        // Check if email already exists
+        // Check if email already exists in the users table
         $checkStmt = $mysqli->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
         if (!$checkStmt) {
             $error = 'Database error preparing lookup.';
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = 'An account with that email already exists.';
             } else {
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-
+                  //inserts a new user account into the users table
                 $insertStmt = $mysqli->prepare(
                     'INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)'
                 );

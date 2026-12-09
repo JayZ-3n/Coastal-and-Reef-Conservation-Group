@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'includes/db.php';
+require_once 'includes/db.php'; //Loads the database connection file
 
 if (!empty($_SESSION['user_id'])) {
     header('Location: index.php');
@@ -16,7 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($email === '' || $password === '') {
         $loginError = 'Please enter both your email and password.';
     } else {
-        $db = getDbConnection();
+        $db = getDbConnection(); //Connects to MySQL to check the user's login credentials
+        //Looks up the user's account and hashed password in the users table.
         $stmt = $db->prepare('SELECT id, full_name, password_hash FROM users WHERE email = ? LIMIT 1');
         $stmt->bind_param('s', $email);
         $stmt->execute();
