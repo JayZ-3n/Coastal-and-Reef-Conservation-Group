@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($checkStmt->num_rows > 0) {
                 $error = 'An account with that email already exists.';
             } else {
+                //Hashing the password securely before storing it 
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
                   //inserts a new user account into the users table
                 $insertStmt = $mysqli->prepare(
