@@ -1,11 +1,11 @@
 <?php
 function getDbConnection(): mysqli
 {
-    $host = getenv('DB_HOST') ?: 'mysql-2665247e-coastal-conservation.h.aivencloud.com';
-    $port = (int) (getenv('DB_PORT') ?: 11066);
+    $host = getenv('DB_HOST') ?: '127.0.0.1';
+    $port = (int) (getenv('DB_PORT') ?: 3306);
     $db   = getenv('DB_NAME') ?: 'coastal_conservation';
-    $user = getenv('DB_USER') ?: 'avnadmin';
-    $pass = getenv('DB_PASS') ?: 'AVNS_4NAlNLFtpHTWR8wSC1D';
+    $user = getenv('DB_USER') ?: 'root';
+    $pass = getenv('DB_PASS') ?: '';
     $sslCa = getenv('DB_SSL_CA') ?: '';
 
     $mysqli = mysqli_init();
